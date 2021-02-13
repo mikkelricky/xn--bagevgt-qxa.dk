@@ -19,7 +19,7 @@ class ItemCrudController extends AbstractCrudController
         return [
             TextField::new('name'),
             NumberField::new('weightOf1MLInGrams', 'Weight (g/mL)')
-                ->setCustomOption(NumberField::OPTION_NUM_DECIMALS, 2)
+                ->setCustomOption(NumberField::OPTION_NUM_DECIMALS, 6)
                 ->setCustomOption(NumberField::OPTION_ROUNDING_MODE, \NumberFormatter::ROUND_HALFUP)
                 ->setCustomOption(NumberField::OPTION_STORED_AS_STRING, true),
         ];
