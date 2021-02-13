@@ -94,11 +94,15 @@
         "coding-standards-check/php-cs-fixer": [
             "php-cs-fixer --config=.php_cs.dist fix --dry-run"
         ],
+        "coding-standards-check/shellcheck": [
+            "shellcheck bin/deploy"
+        ],
         "coding-standards-check/twigcs": [
             "twigcs templates"
         ],
         "coding-standards-check": [
             "@coding-standards-check/php-cs-fixer",
+            "@coding-standards-check/shellcheck",
             "@coding-standards-check/twigcs"
         ],
         "coding-standards-apply/php-cs-fixer": [
