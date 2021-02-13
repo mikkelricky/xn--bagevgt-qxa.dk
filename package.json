@@ -4,6 +4,7 @@
         "@symfony/webpack-encore": "^1.0.0",
         "bootstrap": "^4.6.0",
         "core-js": "^3.0.0",
+        "markdownlint-cli": "^0.26.0",
         "regenerator-runtime": "^0.13.2",
         "sass": "^1.32.7",
         "sass-loader": "^11.0.0",
@@ -18,7 +19,11 @@
         "dev": "encore dev",
         "watch": "encore dev --watch",
         "build": "encore production --progress",
-        "coding-standards-check": "standard",
-        "coding-standards-apply": "standard --fix"
+        "coding-standards-check/markdownlint": "markdownlint '**/*.md' --ignore node_modules --ignore vendor",
+        "coding-standards-check/standard": "standard",
+        "coding-standards-check": "yarn coding-standards-check/standard; yarn coding-standards-check/markdownlint; ",
+        "coding-standards-apply/markdownlint": "markdownlint --fix '**/*.md' --ignore node_modules --ignore vendor",
+        "coding-standards-apply/standard": "standard --fix",
+        "coding-standards-apply": "yarn coding-standards-apply/standard; yarn coding-standards-apply/markdownlint; "
     }
 }

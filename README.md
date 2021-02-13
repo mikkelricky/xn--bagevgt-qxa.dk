@@ -15,6 +15,6 @@ bin/console security:encode-password
 
 to encode the admin password and set it in `.env.local`:
 
-```
+```env
 ADMIN_PASSWORD='$argon2id…'
 ```
