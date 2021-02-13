@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+
+script_dir=$(cd $(dirname "${BASH_SOURCE[0]}") && pwd)
+dir=$(cd $(dirname "${BASH_SOURCE[0]}")/../ && pwd)
+
+source $dir/.env
+[ -e $dir/.env.local ] && source $dir/.env.local
+
+# git_tag=${1:-}
+# if [ -z "$git_tag" ]; then
+#   (>&2 echo "Usage: $0 git-tag")
+#   exit
+# fi
+
+# cd $dir
+
+# git fetch
+# git reset --hard origin/$git_tag
+# git checkout --force $git_tag
+# git pull
+
+# $dir/../../opt/yarn-v1.22.4/bin/yarn install
+# #$dir/../../opt/yarn-v1.22.4/bin/yarn build
+# $dir/../../opt/yarn-v1.22.4/bin/yarn dev
+
+if [ "dev" = "$APP_ENV" ]; then
+    composer install
+else
+    composer install --no-dev --classmap-authoritative
+fi
+
+$dir/bin/console doctrine:migrations:migrate --no-interaction
