@@ -12,10 +12,34 @@
     </head>
     <body>
         {% block body %}
-            <div class="container-fluid">
-                {% block container %}
-                    <h1>{{ block('title') }}</h1>
+            {% block navbar %}
+                <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                    <a class="navbar-brand" href="{{ path('default') }}">{{ site_title }}</a>
+                    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
 
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav mr-auto">
+                            {% set items = {
+                                ('Convert'|trans): path('convert'),
+                                ('Report'|trans): path('report'),
+                                ('Translate'|trans): path('translate')
+                            } %}
+                            {% for label, path in items %}
+                                {% set active = app.request.pathInfo == path %}
+                                <li class="nav-item {{ active ? 'active' }}">
+                                    <a class="nav-link" href="{{ path }}">{{ label }} {% if active %}<span class="sr-only">(current)</span>{% endif %}</a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </nav>
+            {% endblock %}
+
+            <div class="container-fluid">
+                {% block content %}
+                    <h1>{{ block('title') }}</h1>
                 {% endblock %}
             </div>
         {% endblock %}

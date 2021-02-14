@@ -2,9 +2,11 @@
 
 namespace App\Controller;
 
+use App\Repository\ItemRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Serializer\SerializerInterface;
 
 class DefaultController extends AbstractController
 {
@@ -13,8 +15,37 @@ class DefaultController extends AbstractController
      */
     public function index(): Response
     {
-        return $this->render('default/index.html.twig', [
-            'controller_name' => 'DefaultController',
+        return $this->render('default/index.html.twig');
+    }
+
+    /**
+     * @Route("/convert", name="convert")
+     */
+    public function convert(ItemRepository $itemRepository, SerializerInterface $serializer): Response
+    {
+        $options = [
+          'items' => $itemRepository->findAll(),
+        ];
+        $options = json_decode($serializer->serialize($options, 'json'), true);
+
+        return $this->render('default/convert.html.twig', [
+            'options' => $options,
         ]);
+    }
+
+    /**
+     * @Route("/report", name="report")
+     */
+    public function report(ItemRepository $itemRepository): Response
+    {
+        return $this->render('default/report.html.twig');
+    }
+
+    /**
+     * @Route("/translate", name="translate")
+     */
+    public function translate(ItemRepository $itemRepository): Response
+    {
+        return $this->render('default/translate.html.twig');
     }
 }
