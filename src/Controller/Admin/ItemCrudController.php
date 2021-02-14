@@ -6,6 +6,7 @@ use App\Entity\Item;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\NumberField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
+use NumberFormatter;
 
 class ItemCrudController extends AbstractCrudController
 {
@@ -18,9 +19,9 @@ class ItemCrudController extends AbstractCrudController
     {
         return [
             TextField::new('name'),
-            NumberField::new('weightOf1MLInGrams', 'Weight (g/mL)')
+            NumberField::new('weight', 'Weight (kg/m³)')
                 ->setCustomOption(NumberField::OPTION_NUM_DECIMALS, 6)
-                ->setCustomOption(NumberField::OPTION_ROUNDING_MODE, \NumberFormatter::ROUND_HALFUP)
+                ->setCustomOption(NumberField::OPTION_ROUNDING_MODE, NumberFormatter::ROUND_HALFUP)
                 ->setCustomOption(NumberField::OPTION_STORED_AS_STRING, true),
         ];
     }

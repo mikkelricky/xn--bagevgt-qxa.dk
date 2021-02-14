@@ -3,6 +3,8 @@
 namespace App\Controller;
 
 use App\Repository\ItemRepository;
+use App\Repository\VolumeUnitRepository;
+use App\Repository\WeightUnitRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
@@ -21,10 +23,12 @@ class DefaultController extends AbstractController
     /**
      * @Route("/convert", name="convert")
      */
-    public function convert(ItemRepository $itemRepository, SerializerInterface $serializer): Response
+    public function convert(ItemRepository $itemRepository, WeightUnitRepository $weightUnitRepository, VolumeUnitRepository $volumeUnitRepository, SerializerInterface $serializer): Response
     {
         $options = [
           'items' => $itemRepository->findAll(),
+            'weight_units' => $weightUnitRepository->findAll(),
+            'volume_units' => $volumeUnitRepository->findAll(),
         ];
         $options = json_decode($serializer->serialize($options, 'json'), true);
 

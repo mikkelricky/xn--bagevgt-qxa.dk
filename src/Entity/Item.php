@@ -25,9 +25,11 @@ class Item
     private $name;
 
     /**
+     * The weight of the item in kg/m³ (SI units).
+     *
      * @ORM\Column(type="decimal", precision=10, scale=6)
      */
-    private $weightOf1MLInGrams;
+    private $weight;
 
     public function getId(): ?string
     {
@@ -46,14 +48,14 @@ class Item
         return $this;
     }
 
-    public function getWeightOf1MLInGrams(): ?string
+    public function getWeight(): ?string
     {
-        return $this->weightOf1MLInGrams;
+        return $this->weight;
     }
 
-    public function setWeightOf1MLInGrams(string $weightOf1MLInGrams): self
+    public function setWeight(string $weight): self
     {
-        $this->weightOf1MLInGrams = $weightOf1MLInGrams;
+        $this->weight = $weight;
 
         return $this;
     }
