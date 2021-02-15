@@ -26,11 +26,11 @@ class DefaultController extends AbstractController
     public function convert(ItemRepository $itemRepository, WeightUnitRepository $weightUnitRepository, VolumeUnitRepository $volumeUnitRepository, SerializerInterface $serializer): Response
     {
         $options = [
-          'items' => $itemRepository->findAll(),
+            'items' => $itemRepository->findAll(),
             'weight_units' => $weightUnitRepository->findAll(),
             'volume_units' => $volumeUnitRepository->findAll(),
         ];
-        $options = json_decode($serializer->serialize($options, 'json'), true);
+        $options = json_decode($serializer->serialize($options, 'json', ['groups' => ['item']]), true);
 
         return $this->render('default/convert.html.twig', [
             'options' => $options,

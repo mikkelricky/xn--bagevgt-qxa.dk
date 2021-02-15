@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'New measurement'|trans }}{% endblock %}
+
+{% block content %}
+    <h1>{{ block('title') }}</h1>
+
+    {{ form_start(form, {attr: {class: 'form-inline'}}) }}
+    {{ 'The weight of'|trans }}
+    {{ form_widget(form.volumeAmount) }}
+    {{ form_widget(form.volumeUnit) }}
+    {{ form_widget(form.item) }}
+    {{ form_widget(form.itemName) }}
+    {{ 'is'|trans }}
+    {{ form_widget(form.weightAmount) }}
+    {{ form_widget(form.weightUnit) }}
+    <button class="btn btn-primary">{{ button_label|default('Save') }}</button>
+    {{ form_end(form) }}
+{% endblock %}

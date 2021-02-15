@@ -37,3 +37,7 @@ services:
     App\EventListener\TablePrefixEventListener:
         tags:
             - { name: doctrine.event_listener, event: loadClassMetadata, method: loadClassMetadata }
+
+    App\EventListener\MeasurementListener:
+        tags:
+            - { name: 'doctrine.event_subscriber' }

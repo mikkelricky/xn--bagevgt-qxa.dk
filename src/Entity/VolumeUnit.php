@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Repository\VolumeUnitRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Serializer\Annotation\Groups;
 
 /**
  * @ORM\Entity(repositoryClass=VolumeUnitRepository::class)
@@ -15,16 +16,19 @@ class VolumeUnit
     /**
      * @ORM\Id
      * @ORM\Column(type="string")
+     * @Groups({"item"})
      */
     private $id;
 
     /**
      * @ORM\Column(type="string", length=255)
+     * @Groups({"item"})
      */
     private $name;
 
     /**
      * @ORM\Column(type="decimal", precision=10, scale=6)
+     * @Groups({"item"})
      */
     private $factor;
 
