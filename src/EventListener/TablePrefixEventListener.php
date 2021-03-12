@@ -10,6 +10,7 @@ class TablePrefixEventListener
 {
     public function loadClassMetadata(LoadClassMetadataEventArgs $eventArgs): void
     {
+        return;
         $classMetadata = $eventArgs->getClassMetadata();
 
         if (!$classMetadata->isInheritanceTypeSingleTable() || $classMetadata->getName() === $classMetadata->rootEntityName) {

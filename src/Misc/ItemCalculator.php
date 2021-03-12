@@ -21,6 +21,7 @@ class ItemCalculator
 
     public function getMeasurementWeight(Measurement $measurement)
     {
-        return 2;
+        return ($measurement->getWeightAmount() * $measurement->getWeightUnit()->getFactor())
+            / ($measurement->getVolumeAmount() * $measurement->getVolumeUnit()->getFactor());
     }
 }

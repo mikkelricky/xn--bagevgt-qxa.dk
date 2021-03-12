@@ -32,26 +32,44 @@ class MeasurementListener implements EventSubscriber
     {
         return [
             Events::prePersist,
+            Events::preUpdate,
         ];
     }
 
     public function prePersist(LifecycleEventArgs $event): void
     {
+        $this->compute($event);
+    }
+
+    public function preUpdate(LifecycleEventArgs $event): void
+    {
+        $this->compute($event);
+    }
+
+    private $items;
+
+    public function compute(LifecycleEventArgs $event): void
+    {
+        if (null === $this->items) {
+            $this->items = [];
+            foreach ($this->itemRepository->findAll() as $item) {
+                $this->items[strtolower($item->getName())] = $item;
+            }
+        }
         $entity = $event->getObject();
 
         if ($entity instanceof Measurement) {
-            $item = $this->itemRepository->findOneByName($entity->getItemName());
+            $item = $this->items[strtolower($entity->getItemName())] ?? null;
 
             if (null === $item) {
                 $item = (new Item())
                     ->setName($entity->getItemName());
+                $this->items[strtolower($item->getName())] = $item;
             }
 
             $item->addMeasurement($entity);
+            $this->itemCalculator->computeWeight($item);
             $event->getObjectManager()->persist($item);
-        } elseif ($entity instanceof Item) {
-            $this->itemCalculator->computeWeight($entity);
-            $event->getObjectManager()->persist($entity);
         }
     }
 }

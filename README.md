@@ -18,3 +18,10 @@ to encode the admin password and set it in `.env.local`:
 ```env
 ADMIN_PASSWORD='$argon2id…'
 ```
+
+## Development
+
+```sh
+docker-compose up --detach
+symfony local:server:start
+```

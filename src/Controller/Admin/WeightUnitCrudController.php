@@ -4,6 +4,7 @@ namespace App\Controller\Admin;
 
 use App\Entity\WeightUnit;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
+use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\NumberField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
@@ -25,6 +26,8 @@ class WeightUnitCrudController extends AbstractCrudController
                 ->setCustomOption(NumberField::OPTION_NUM_DECIMALS, 6)
                 ->setCustomOption(NumberField::OPTION_ROUNDING_MODE, NumberFormatter::ROUND_HALFUP)
                 ->setCustomOption(NumberField::OPTION_STORED_AS_STRING, true),
+            DateTimeField::new('createdAt'),
+            DateTimeField::new('updatedAt'),
         ];
     }
 }

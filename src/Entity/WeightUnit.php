@@ -4,15 +4,19 @@ namespace App\Entity;
 
 use App\Repository\WeightUnitRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Gedmo\Timestampable\Traits\TimestampableEntity;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Serializer\Annotation\Groups;
 
 /**
  * @ORM\Entity(repositoryClass=WeightUnitRepository::class)
+ * @ORM\Table(name="xn__bagevgt_qxa_dk_weight_unit")
  * @UniqueEntity(fields={"id"})
  */
 class WeightUnit
 {
+    use TimestampableEntity;
+
     /**
      * @ORM\Id
      * @ORM\Column(type="string")

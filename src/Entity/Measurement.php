@@ -4,12 +4,16 @@ namespace App\Entity;
 
 use App\Repository\MeasurementRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Gedmo\Timestampable\Traits\TimestampableEntity;
 
 /**
  * @ORM\Entity(repositoryClass=MeasurementRepository::class)
+ * @ORM\Table(name="xn__bagevgt_qxa_dk_measurement")
  */
 class Measurement
 {
+    use TimestampableEntity;
+
     /**
      * @ORM\Id
      * @ORM\GeneratedValue
@@ -34,7 +38,8 @@ class Measurement
     private $volumeAmount;
 
     /**
-     * @ORM\Column(type="string", length=255)
+     * @ORM\ManyToOne(targetEntity=VolumeUnit::class)
+     * @ORM\JoinColumn(nullable=false)
      */
     private $volumeUnit;
 
@@ -44,7 +49,8 @@ class Measurement
     private $weightAmount;
 
     /**
-     * @ORM\Column(type="string", length=255)
+     * @ORM\ManyToOne(targetEntity=WeightUnit::class)
+     * @ORM\JoinColumn(nullable=false)
      */
     private $weightUnit;
 
@@ -89,12 +95,12 @@ class Measurement
         return $this;
     }
 
-    public function getVolumeUnit(): ?string
+    public function getVolumeUnit(): ?VolumeUnit
     {
         return $this->volumeUnit;
     }
 
-    public function setVolumeUnit(string $volumeUnit): self
+    public function setVolumeUnit(VolumeUnit $volumeUnit): self
     {
         $this->volumeUnit = $volumeUnit;
 
@@ -113,12 +119,12 @@ class Measurement
         return $this;
     }
 
-    public function getWeightUnit(): ?string
+    public function getWeightUnit(): ?WeightUnit
     {
         return $this->weightUnit;
     }
 
-    public function setWeightUnit(string $weightUnit): self
+    public function setWeightUnit(WeightUnit $weightUnit): self
     {
         $this->weightUnit = $weightUnit;
 
