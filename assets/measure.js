@@ -1,4 +1,4 @@
-import './report.scss'
+import './measure.scss'
 
 import $ from 'jquery'
 import 'corejs-typeahead'

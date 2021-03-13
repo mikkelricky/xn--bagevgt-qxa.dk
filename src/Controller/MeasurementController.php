@@ -10,13 +10,10 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-/**
- * @Route("/measurement")
- */
 class MeasurementController extends AbstractController
 {
     /**
-     * @Route("/new", name="measurement_new", methods={"GET","POST"})
+     * @Route("/measure", name="measure", methods={"GET","POST"})
      */
     public function new(Request $request, TranslatorInterface $translator): Response
     {

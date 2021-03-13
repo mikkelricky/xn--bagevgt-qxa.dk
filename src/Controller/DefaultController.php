@@ -41,14 +41,6 @@ class DefaultController extends AbstractController
     }
 
     /**
-     * @Route("/report", name="report")
-     */
-    public function report(ItemRepository $itemRepository): Response
-    {
-        return $this->redirectToRoute('measurement_new');
-    }
-
-    /**
      * @Route("/translate", name="translate")
      */
     public function translate(ItemRepository $itemRepository): Response

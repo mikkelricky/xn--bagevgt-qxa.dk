@@ -3,7 +3,7 @@ import './convert.scss'
 import ReactDOM from 'react-dom'
 import React, { useEffect, useState } from 'react'
 
-import Form from 'react-bootstrap/Form'
+import { Form, Row, Col } from 'react-bootstrap'
 
 const App = ({ items = [], selected_item: selectedItemName = null, weight_units: weightUnits = [], volume_units: volumeUnits = [] }) => {
   const selectedItem = (() => {
@@ -33,25 +33,40 @@ const App = ({ items = [], selected_item: selectedItemName = null, weight_units:
   }, [volumeAmount, volumeUnit, item, weightUnit])
 
   return (
-    <div className='convert form-inline' style={{ whiteSpace: 'pre' }}>
-      {'The weight of '}
-      <Form.Control value={volumeAmount} onChange={(event) => setVolumeAmount(event.target.value)} />
-      <Form.Control as='select' onChange={(event) => setVolumeUnit(volumeUnits[event.target.value])}>
-        {volumeUnits.map((unit, index) => <option key={index} value={index}>{unit.name}</option>)}
-      </Form.Control>
-      <Form.Control as='select' className='mx-1' defaultValue={items.indexOf(selectedItem)} onChange={(event) => setItem(items[event.target.value])}>
-        {items.map((item, index) => <option key={index} value={index}>{item.name}</option>)}
-      </Form.Control>
-      {item &&
-        <>
-          {'is '}
-          <strong>{isNaN(weightAmount) ? '–' : weightAmount.toFixed(4)}</strong>
-          {' '}
-          <Form.Control as='select' className='ml-1' onChange={(event) => setWeightUnit(weightUnits[event.target.value])}>
-            {weightUnits.map((unit, index) => <option key={index} value={index}>{unit.name}</option>)}
+    <div className='convert'>
+      <Row>
+        <Col>
+          <Form.Control value={volumeAmount} onChange={(event) => setVolumeAmount(event.target.value)} />
+        </Col>
+        <Col>
+          <Form.Control as='select' onChange={(event) => setVolumeUnit(volumeUnits[event.target.value])}>
+            {volumeUnits.map((unit, index) => <option key={index} value={index}>{unit.name}</option>)}
           </Form.Control>
-          .
-        </>}
+        </Col>
+      </Row>
+      <Row>
+        <Col>
+          <Form.Control as='select' defaultValue={items.indexOf(selectedItem)} onChange={(event) => setItem(items[event.target.value])}>
+            {items.map((item, index) => <option key={index} value={index}>{item.name}</option>)}
+          </Form.Control>
+        </Col>
+      </Row>
+      <Row>
+        <Col>
+          weighs
+        </Col>
+      </Row>
+      {item &&
+        <Row>
+          <Col>
+            <span className='form-control'>{isNaN(weightAmount) ? '–' : weightAmount.toFixed(4)}</span>
+          </Col>
+          <Col>
+            <Form.Control as='select' onChange={(event) => setWeightUnit(weightUnits[event.target.value])}>
+              {weightUnits.map((unit, index) => <option key={index} value={index}>{unit.name}</option>)}
+            </Form.Control>
+          </Col>
+        </Row>}
     </div>
   )
 }

@@ -1,4 +1,10 @@
-@import "~bootstrap/scss/bootstrap";
+@import "./app";
+
+.measure {
+    .row + .row {
+        margin-top: 1em;
+    }
+}
 
 // @see https://github.com/corejavascript/typeahead.js/blob/master/doc/jquery_typeahead.md#class-names
 // @see https://github.com/corejavascript/typeahead.js/issues/217#issue-589298485

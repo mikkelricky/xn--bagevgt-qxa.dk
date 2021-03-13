@@ -1,4 +1,4 @@
-import './app.scss'
+import './app'
 
 // const $ = require('jquery')
 // this "modifies" the jquery module: adding behavior to it
