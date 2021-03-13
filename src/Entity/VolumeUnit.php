@@ -17,5 +17,5 @@ class VolumeUnit extends Unit
      * @ORM\Column(type="string")
      * @Groups({"item"})
      */
-    protected ?string $id;
+    protected ?string $id = null;
 }
