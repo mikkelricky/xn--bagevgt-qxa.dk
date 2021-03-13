@@ -10,13 +10,13 @@ import Select from 'react-select'
 const App = ({ items = [], selected_item: selectedItemName = null, weight_units: massUnits = [], volume_units: volumeUnits = [] }) => {
   const selectedItem = (() => {
     if (selectedItemName !== null) {
-      const filtered = items.filter(item => item.name === selectedItemName)
+      const filtered = items.filter(item => item.name.toLowerCase() === selectedItemName.toLowerCase())
       if (filtered.length > 0) {
         return filtered[0]
       }
     }
 
-    return items?.[0] ?? null
+    return null
   })()
 
   const [volumeAmount, setVolumeAmount] = useState('1')
@@ -48,6 +48,7 @@ const App = ({ items = [], selected_item: selectedItemName = null, weight_units:
     value: item,
     label: item.name
   }))
+  const defaultItemOption = itemOptions.filter(option => option.value === selectedItem)[0] ?? null
 
   return (
     <div className='convert'>
@@ -61,15 +62,16 @@ const App = ({ items = [], selected_item: selectedItemName = null, weight_units:
       </Row>
       <Row>
         <Col>
-          <Select options={itemOptions} placeholder={Translator.trans('Select item …')} onChange={(option) => setItem(option.value)} />
+          <Select options={itemOptions} defaultValue={defaultItemOption} placeholder={Translator.trans('Select item …')} onChange={(option) => setItem(option.value)} />
         </Col>
       </Row>
-      <Row>
-        <Col>
-          {Translator.trans('weighs')}
-        </Col>
-      </Row>
-      {item &&
+      {volumeAmount && volumeUnit && item &&
+        <>
+        <Row>
+          <Col>
+            {Translator.trans('weighs')}
+          </Col>
+        </Row>
         <Row>
           <Col>
             <span className='form-control'>{isNaN(weightAmount) ? '–' : weightAmount.toFixed(4)}</span>
@@ -77,7 +79,9 @@ const App = ({ items = [], selected_item: selectedItemName = null, weight_units:
           <Col>
             <Select options={massUnitOptions} defaultValue={massUnitOptions[0]} onChange={(option) => setMassUnit(option.value)} />
           </Col>
-        </Row>}
+        </Row>
+        </>
+        }
     </div>
   )
 }
