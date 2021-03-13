@@ -9,7 +9,7 @@ use Symfony\Component\Serializer\Annotation\Groups;
 
 /**
  * @ORM\Entity
- * @ORM\Table(name="unit")
+ * @ORM\Table(name="xn__bagevgt_qxa_dk_unit")
  * @ORM\InheritanceType("SINGLE_TABLE")
  * @ORM\DiscriminatorColumn(name="type", type="string")
  * @ORM\DiscriminatorMap({"volume" = "VolumeUnit", "weight" = "WeightUnit"})
