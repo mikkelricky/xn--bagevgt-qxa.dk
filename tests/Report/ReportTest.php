@@ -129,6 +129,9 @@ class ReportTest extends KernelTestCase
 
         $this->assertSame(2, $item->getMeasurements()->count());
 
-        $this->assertSame(550, $item->getWeight());
+        $this->assertSame(
+            $this->decimalHelper->getFixed($item, 'weight', 999.5),
+            $this->decimalHelper->getFixed($item, 'weight'),
+        );
     }
 }

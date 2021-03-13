@@ -34,10 +34,9 @@ services:
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
 
-    App\EventListener\TablePrefixEventListener:
-        tags:
-            - { name: doctrine.event_listener, event: loadClassMetadata, method: loadClassMetadata }
-
     App\EventListener\MeasurementListener:
         tags:
             - { name: 'doctrine.event_subscriber' }
+
+    App\Misc\DecimalHelper:
+        public: true

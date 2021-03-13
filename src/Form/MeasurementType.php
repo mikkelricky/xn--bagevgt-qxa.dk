@@ -2,13 +2,13 @@
 
 namespace App\Form;
 
-use App\Entity\Item;
 use App\Entity\Measurement;
+use App\Entity\VolumeUnit;
+use App\Entity\WeightUnit;
 use App\Repository\VolumeUnitRepository;
 use App\Repository\WeightUnitRepository;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -45,17 +45,12 @@ class MeasurementType extends AbstractType
         $builder
             ->add('itemName')
             ->add('volumeAmount')
-            ->add('volumeUnit', ChoiceType::class, [
-                'choices' => $volumeUnitChoices,
+            ->add('volumeUnit', EntityType::class, [
+                'class' => VolumeUnit::class,
             ])
             ->add('weightAmount')
-            ->add('weightUnit', ChoiceType::class, [
-                'choices' => $weightUnitChoices,
-            ])
-            ->add('item', EntityType::class, [
-                'class' => Item::class,
-//                'empty_data' => null,
-                'required' => false,
+            ->add('weightUnit', EntityType::class, [
+                'class' => WeightUnit::class,
             ])
         ;
     }
