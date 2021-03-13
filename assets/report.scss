@@ -1,12 +1,13 @@
 @import "~bootstrap/scss/bootstrap";
 
+// @see https://github.com/corejavascript/typeahead.js/blob/master/doc/jquery_typeahead.md#class-names
 // @see https://github.com/corejavascript/typeahead.js/issues/217#issue-589298485
 /*****************************
  * Twitter Typeahead Styling *
  *****************************/
-// .twitter-typeahead {
-//     width: 100%;
-// }
+.twitter-typeahead {
+    width: 100%;
+}
 
 .tt-hint {
     color: #999;

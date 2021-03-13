@@ -23,8 +23,7 @@
                         <ul class="navbar-nav mr-auto">
                             {% set items = {
                                 ('Convert'|trans): path('convert'),
-                                ('Report'|trans): path('measurement_new'),
-                                ('Translate'|trans): path('translate')
+                                ('Measure'|trans): path('measurement_new'),
                             } %}
                             {% for label, path in items %}
                                 {% set active = app.request.pathInfo == path %}

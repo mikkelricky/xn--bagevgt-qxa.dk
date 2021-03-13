@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Repository\ItemRepository;
 use App\Repository\VolumeUnitRepository;
 use App\Repository\WeightUnitRepository;
+use Doctrine\Common\Collections\Criteria;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -18,7 +19,7 @@ class DefaultController extends AbstractController
      */
     public function index(): Response
     {
-        return $this->render('default/index.html.twig');
+        return $this->redirectToRoute('convert');
     }
 
     /**
@@ -27,10 +28,10 @@ class DefaultController extends AbstractController
     public function convert(Request $request, ItemRepository $itemRepository, WeightUnitRepository $weightUnitRepository, VolumeUnitRepository $volumeUnitRepository, SerializerInterface $serializer): Response
     {
         $options = [
-            'items' => $itemRepository->findBy([], ['name' => 'ASC']),
+            'items' => $itemRepository->findBy([], ['name' => Criteria::ASC]),
             'selected_item' => $request->get('item'),
-            'weight_units' => $weightUnitRepository->findAll(),
-            'volume_units' => $volumeUnitRepository->findAll(),
+            'volume_units' => $volumeUnitRepository->findBy([], ['factor' => Criteria::ASC]),
+            'weight_units' => $weightUnitRepository->findBy([], ['factor' => Criteria::ASC]),
         ];
         $options = json_decode($serializer->serialize($options, 'json', ['groups' => ['item']]), true);
 

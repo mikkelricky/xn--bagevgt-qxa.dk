@@ -1,26 +1,60 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ 'New measurement'|trans }}{% endblock %}
+{% block title %}{{ 'Measure'|trans }}{% endblock %}
 
 {% block content %}
-    {#<h1>{{ block('title') }}</h1>#}
+    <h1 class="display-4">{{ block('title') }}</h1>
 
-    {{ form_start(form, {attr: {class: 'form-inline'}}) }}
-    {{ 'The weight of'|trans }}
-    {{ form_widget(form.volumeAmount) }}
-    {{ form_widget(form.volumeUnit) }}
-    {{ form_widget(form.itemName) }}
-    {{ 'is'|trans }}
-    {{ form_widget(form.weightAmount) }}
-    {{ form_widget(form.weightUnit) }}
-        <button class="btn btn-primary">{{ button_label|default('Save') }}</button>
+    {{ form_start(form, {attr: {autocomplete: 'off'}}) }}
+        <div class="row row-cols-2">
+            <div class="col">
+                {{ form_widget(form.volumeAmount) }}
+                {{ form_errors(form.volumeAmount) }}
+            </div>
+            <div class="col">
+                {{ form_widget(form.volumeUnit) }}
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                {{ form_widget(form.itemName) }}
+                {{ form_errors(form.itemName) }}
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                {{ 'weighs'|trans }}
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                {{ form_widget(form.weightAmount) }}
+                {{ form_errors(form.weightAmount) }}
+            </div>
+            <div class="col">
+                {{ form_widget(form.weightUnit) }}
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <button class="btn btn-primary btn-block">{{ button_label|default('Save') }}</button>
+            </div>
+        </div>
     {{ form_end(form) }}
+
+    <a href="{{ path('convert') }}">{{ 'Convert an amount.'|trans }}</a>
 {% endblock %}
 
 {% block stylesheets %}
+    {{ encore_entry_link_tags('app') }}
     {{ encore_entry_link_tags('report') }}
 {% endblock %}
 
 {% block javascripts %}
+    {{ encore_entry_script_tags('app') }}
     {{ encore_entry_script_tags('report') }}
 {% endblock %}
