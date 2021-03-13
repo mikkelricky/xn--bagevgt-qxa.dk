@@ -2,15 +2,15 @@
 
 namespace App\Entity;
 
-use App\Repository\WeightUnitRepository;
+use App\Repository\MassUnitRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Annotation\Groups;
 
 /**
- * @ORM\Entity(repositoryClass=WeightUnitRepository::class)
+ * @ORM\Entity(repositoryClass=MassUnitRepository::class)
  * @ORM\Table(name="xn__bagevgt_qxa_dk_weight_unit")
  */
-class WeightUnit extends Unit
+class MassUnit extends Unit
 {
     /**
      * @ORM\Id

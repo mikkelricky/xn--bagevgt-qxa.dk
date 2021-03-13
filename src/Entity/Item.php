@@ -36,7 +36,7 @@ class Item
     /**
      * The weight of the item in kg/m³ (SI units).
      *
-     * @ORM\Column(type="decimal", precision=10, scale=6)
+     * @ORM\Column(type="decimal", precision=16, scale=6)
      * @Groups({"item"})
      */
     private $weight;

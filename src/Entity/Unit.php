@@ -12,7 +12,7 @@ use Symfony\Component\Serializer\Annotation\Groups;
  * @ORM\Table(name="xn__bagevgt_qxa_dk_unit")
  * @ORM\InheritanceType("SINGLE_TABLE")
  * @ORM\DiscriminatorColumn(name="type", type="string")
- * @ORM\DiscriminatorMap({"volume" = "VolumeUnit", "weight" = "WeightUnit"})
+ * @ORM\DiscriminatorMap({"volume" = "VolumeUnit", "mass" = "MassUnit"})
  * @UniqueEntity(fields={"id"})
  */
 abstract class Unit
@@ -33,7 +33,7 @@ abstract class Unit
     private ?string $name;
 
     /**
-     * @ORM\Column(type="decimal", precision=10, scale=6)
+     * @ORM\Column(type="decimal", precision=16, scale=6)
      * @Groups({"item"})
      */
     private ?string $factor = '1.000000';

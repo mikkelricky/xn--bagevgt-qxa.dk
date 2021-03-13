@@ -3,14 +3,14 @@
 namespace App\Tests\Report;
 
 use App\Entity\Item;
+use App\Entity\MassUnit;
 use App\Entity\Measurement;
 use App\Entity\VolumeUnit;
-use App\Entity\WeightUnit;
 use App\Misc\DecimalHelper;
 use App\Repository\ItemRepository;
+use App\Repository\MassUnitRepository;
 use App\Repository\MeasurementRepository;
 use App\Repository\VolumeUnitRepository;
-use App\Repository\WeightUnitRepository;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 class ReportTest extends KernelTestCase
@@ -36,7 +36,7 @@ class ReportTest extends KernelTestCase
     private $volumeUnitRepository;
 
     /**
-     * @var WeightUnitRepository
+     * @var MassUnitRepository
      */
     private $weightUnitRepository;
 
@@ -56,7 +56,7 @@ class ReportTest extends KernelTestCase
         $this->itemRepository = $this->entityManager->getRepository(Item::class);
         $this->measurementRepository = $this->entityManager->getRepository(Measurement::class);
         $this->volumeUnitRepository = $this->entityManager->getRepository(VolumeUnit::class);
-        $this->weightUnitRepository = $this->entityManager->getRepository(WeightUnit::class);
+        $this->weightUnitRepository = $this->entityManager->getRepository(MassUnit::class);
         $this->decimalHelper = $container->get(DecimalHelper::class);
     }
 
@@ -64,7 +64,7 @@ class ReportTest extends KernelTestCase
     {
         $numberOfMeasurements = count($this->measurementRepository->findAll());
         $volumeUnit = $this->entityManager->getRepository(VolumeUnit::class)->find('L');
-        $weightUnit = $this->entityManager->getRepository(WeightUnit::class)->find('g');
+        $weightUnit = $this->entityManager->getRepository(MassUnit::class)->find('g');
 
         $this->assertNotNull($volumeUnit);
         $this->assertNotNull($weightUnit);
@@ -76,8 +76,8 @@ class ReportTest extends KernelTestCase
             ->setItemName($itemName)
             ->setVolumeUnit($volumeUnit)
             ->setVolumeAmount(1)
-            ->setWeightUnit($weightUnit)
-            ->setWeightAmount(1000)
+            ->setMassUnit($weightUnit)
+            ->setMassAmount(1000)
         ;
         $this->entityManager->persist($measurement);
         $this->entityManager->flush();
@@ -94,7 +94,7 @@ class ReportTest extends KernelTestCase
     {
         $numberOfMeasurements = count($this->measurementRepository->findAll());
         $volumeUnit = $this->entityManager->getRepository(VolumeUnit::class)->find('L');
-        $weightUnit = $this->entityManager->getRepository(WeightUnit::class)->find('g');
+        $weightUnit = $this->entityManager->getRepository(MassUnit::class)->find('g');
 
         $this->assertNotNull($volumeUnit);
         $this->assertNotNull($weightUnit);
@@ -106,8 +106,8 @@ class ReportTest extends KernelTestCase
             ->setItemName($itemName)
             ->setVolumeUnit($volumeUnit)
             ->setVolumeAmount(1)
-            ->setWeightUnit($weightUnit)
-            ->setWeightAmount(1000)
+            ->setMassUnit($weightUnit)
+            ->setMassAmount(1000)
         ;
         $this->entityManager->persist($measurement);
         $this->entityManager->flush();
@@ -116,8 +116,8 @@ class ReportTest extends KernelTestCase
             ->setItemName($itemName)
             ->setVolumeUnit($volumeUnit)
             ->setVolumeAmount(1)
-            ->setWeightUnit($weightUnit)
-            ->setWeightAmount(999)
+            ->setMassUnit($weightUnit)
+            ->setMassAmount(999)
         ;
         $this->entityManager->persist($measurement);
         $this->entityManager->flush();

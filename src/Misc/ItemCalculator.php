@@ -21,11 +21,11 @@ class ItemCalculator
 
     public function getMeasurementWeight(Measurement $measurement)
     {
-        if (null === $measurement->getWeightUnit() || null === $measurement->getVolumeUnit()) {
+        if (null === $measurement->getMassUnit() || null === $measurement->getVolumeUnit()) {
             return 0;
         }
 
-        return ($measurement->getWeightAmount() * $measurement->getWeightUnit()->getFactor())
+        return ($measurement->getMassAmount() * $measurement->getMassUnit()->getFactor())
             / ($measurement->getVolumeAmount() * $measurement->getVolumeUnit()->getFactor());
     }
 }

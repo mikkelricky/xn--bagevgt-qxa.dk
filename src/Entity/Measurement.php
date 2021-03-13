@@ -47,17 +47,22 @@ class Measurement
     private $volumeUnit;
 
     /**
-     * @ORM\Column(type="decimal", precision=10, scale=6)
+     * @ORM\Column(type="decimal", precision=16, scale=6)
      * @Assert\Positive()
      */
-    private $weightAmount;
+    private $massAmount;
 
     /**
-     * @ORM\ManyToOne(targetEntity=WeightUnit::class)
+     * @ORM\ManyToOne(targetEntity=MassUnit::class)
      * @ORM\JoinColumn(nullable=false)
      * @Assert\NotNull()
      */
-    private $weightUnit;
+    private $massUnit;
+
+    public function __toString()
+    {
+        return $this->getItem()->getName();
+    }
 
     public function getId(): ?int
     {
@@ -112,26 +117,26 @@ class Measurement
         return $this;
     }
 
-    public function getWeightAmount(): ?string
+    public function getMassAmount(): ?string
     {
-        return $this->weightAmount;
+        return $this->massAmount;
     }
 
-    public function setWeightAmount(string $weightAmount): self
+    public function setMassAmount(string $massAmount): self
     {
-        $this->weightAmount = $weightAmount;
+        $this->massAmount = $massAmount;
 
         return $this;
     }
 
-    public function getWeightUnit(): ?WeightUnit
+    public function getMassUnit(): ?MassUnit
     {
-        return $this->weightUnit;
+        return $this->massUnit;
     }
 
-    public function setWeightUnit(WeightUnit $weightUnit): self
+    public function setMassUnit(MassUnit $massUnit): self
     {
-        $this->weightUnit = $weightUnit;
+        $this->massUnit = $massUnit;
 
         return $this;
     }

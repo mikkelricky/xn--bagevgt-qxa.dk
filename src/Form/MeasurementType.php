@@ -3,9 +3,9 @@
 namespace App\Form;
 
 use App\Entity\Item;
+use App\Entity\MassUnit;
 use App\Entity\Measurement;
 use App\Entity\VolumeUnit;
-use App\Entity\WeightUnit;
 use App\Repository\ItemRepository;
 use Doctrine\Common\Collections\Criteria;
 use Doctrine\ORM\EntityRepository;
@@ -54,13 +54,13 @@ class MeasurementType extends AbstractType
                     'autocomplete' => 'off',
                 ],
             ])
-            ->add('weightAmount', NumberType::class, [
+            ->add('massAmount', NumberType::class, [
                 'attr' => [
                     'placeholder' => $this->translator->trans('Amount'),
                 ],
             ])
-            ->add('weightUnit', EntityType::class, [
-                'class' => WeightUnit::class,
+            ->add('massUnit', EntityType::class, [
+                'class' => MassUnit::class,
                 'query_builder' => function (EntityRepository $er) {
                     return $er->createQueryBuilder('u')->orderBy('u.factor', Criteria::ASC);
                 },

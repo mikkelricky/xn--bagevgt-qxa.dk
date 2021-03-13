@@ -55,8 +55,8 @@ class MeasurementFixture extends Fixture implements DependentFixtureInterface
             // @see https://dairyfarmersofcanada.ca/en/canadian-goodness/do-more-milk/basics-how-measure-butter
             ->setVolumeAmount(500)
             ->setVolumeUnit($this->getReference('volume:mL'))
-            ->setWeightAmount(454)
-            ->setWeightUnit($this->getReference('weight:g'));
+            ->setMassAmount(454)
+            ->setMassUnit($this->getReference('weight:g'));
         $manager->persist($measurement);
 
         $measurement = (new Measurement())
@@ -64,8 +64,8 @@ class MeasurementFixture extends Fixture implements DependentFixtureInterface
             // @see https://dairyfarmersofcanada.ca/en/canadian-goodness/do-more-milk/basics-how-measure-butter
             ->setVolumeAmount(500)
             ->setVolumeUnit($this->getReference('volume:mL'))
-            ->setWeightAmount(460)
-            ->setWeightUnit($this->getReference('weight:g'));
+            ->setMassAmount(460)
+            ->setMassUnit($this->getReference('weight:g'));
         $manager->persist($measurement);
 
         $manager->flush();
@@ -76,7 +76,7 @@ class MeasurementFixture extends Fixture implements DependentFixtureInterface
         return [
             ItemFixture::class,
             VolumeUnitFixture::class,
-            WeightUnitFixture::class,
+            MassUnitFixture::class,
         ];
     }
 }

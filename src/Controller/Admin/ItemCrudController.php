@@ -34,10 +34,14 @@ class ItemCrudController extends AbstractCrudController
             NumberField::new('weight', 'Weight (kg/m³)')
                 ->setCustomOption(NumberField::OPTION_NUM_DECIMALS, 6)
                 ->setCustomOption(NumberField::OPTION_ROUNDING_MODE, NumberFormatter::ROUND_HALFUP)
-                ->setCustomOption(NumberField::OPTION_STORED_AS_STRING, true),
-            AssociationField::new('measurements'),
-            DateTimeField::new('createdAt'),
-            DateTimeField::new('updatedAt'),
+                ->setCustomOption(NumberField::OPTION_STORED_AS_STRING, true)
+                ->setFormTypeOptions(['disabled' => true]),
+            AssociationField::new('measurements')
+                ->setFormTypeOptions(['disabled' => true]),
+            DateTimeField::new('createdAt')
+                ->setFormTypeOptions(['disabled' => true]),
+            DateTimeField::new('updatedAt')
+                ->setFormTypeOptions(['disabled' => true]),
         ];
     }
 }

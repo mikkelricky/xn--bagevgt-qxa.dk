@@ -3,8 +3,9 @@
 namespace App\Controller\Admin;
 
 use App\Entity\Item;
+use App\Entity\MassUnit;
+use App\Entity\Measurement;
 use App\Entity\VolumeUnit;
-use App\Entity\WeightUnit;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
 use EasyCorp\Bundle\EasyAdminBundle\Config\UserMenu;
@@ -35,9 +36,10 @@ class DashboardController extends AbstractDashboardController
     public function configureMenuItems(): iterable
     {
         yield MenuItem::linkToCrud('Items', 'fa fa-list', Item::class);
+        yield MenuItem::linkToCrud('Measurements', 'fa fa-list', Measurement::class);
         yield MenuItem::linkToCrud('Volume units', 'fa fa-list', VolumeUnit::class);
-        yield MenuItem::linkToCrud('Weight units', 'fa fa-list', WeightUnit::class);
-        yield MenuItem::linktoRoute('Frontpage', 'fa fa-home', 'default');
+        yield MenuItem::linkToCrud('Mass units', 'fa fa-list', MassUnit::class);
+        yield MenuItem::linktoRoute('App', 'fa fa-home', 'default');
     }
 
     public function configureUserMenu(UserInterface $user): UserMenu

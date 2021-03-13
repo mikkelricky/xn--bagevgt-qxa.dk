@@ -3,8 +3,8 @@
 namespace App\Controller;
 
 use App\Repository\ItemRepository;
+use App\Repository\MassUnitRepository;
 use App\Repository\VolumeUnitRepository;
-use App\Repository\WeightUnitRepository;
 use Doctrine\Common\Collections\Criteria;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -25,7 +25,7 @@ class DefaultController extends AbstractController
     /**
      * @Route("/convert", name="convert")
      */
-    public function convert(Request $request, ItemRepository $itemRepository, WeightUnitRepository $weightUnitRepository, VolumeUnitRepository $volumeUnitRepository, SerializerInterface $serializer): Response
+    public function convert(Request $request, ItemRepository $itemRepository, MassUnitRepository $weightUnitRepository, VolumeUnitRepository $volumeUnitRepository, SerializerInterface $serializer): Response
     {
         $options = [
             'items' => $itemRepository->findBy([], ['name' => Criteria::ASC]),
