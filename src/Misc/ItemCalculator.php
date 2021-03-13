@@ -10,13 +10,11 @@ class ItemCalculator
     public function computeWeight(Item $item)
     {
         $measurements = $item->getMeasurements();
-        if ($measurements->count() > 0) {
-            $weights = $item->getMeasurements()->map(function (Measurement $measurement) {
-                return $this->getMeasurementWeight($measurement);
-            })->toArray();
-            $weight = array_sum($weights) / count($weights);
-            $item->setWeight($weight);
-        }
+        $weights = $item->getMeasurements()->map(function (Measurement $measurement) {
+            return $this->getMeasurementWeight($measurement);
+        })->toArray();
+        $weight = array_sum($weights) / max(1, count($weights));
+        $item->setWeight($weight);
     }
 
     public function getMeasurementWeight(Measurement $measurement)

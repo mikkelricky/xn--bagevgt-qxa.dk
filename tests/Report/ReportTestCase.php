@@ -2,72 +2,21 @@
 
 namespace App\Tests\Report;
 
-use App\Entity\Item;
 use App\Entity\MassUnit;
 use App\Entity\Measurement;
 use App\Entity\VolumeUnit;
-use App\Misc\DecimalHelper;
-use App\Repository\ItemRepository;
-use App\Repository\MassUnitRepository;
-use App\Repository\MeasurementRepository;
-use App\Repository\VolumeUnitRepository;
-use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use App\Tests\BaseTestCase;
 
-class ReportTest extends KernelTestCase
+class ReportTestCase extends BaseTestCase
 {
-    /**
-     * @var \Doctrine\ORM\EntityManager
-     */
-    private $entityManager;
-
-    /**
-     * @var ItemRepository
-     */
-    private $itemRepository;
-
-    /**
-     * @var MeasurementRepository
-     */
-    private $measurementRepository;
-
-    /**
-     * @var VolumeUnitRepository
-     */
-    private $volumeUnitRepository;
-
-    /**
-     * @var MassUnitRepository
-     */
-    private $weightUnitRepository;
-
-    /**
-     * @var DecimalHelper
-     */
-    private $decimalHelper;
-
-    protected function setUp(): void
-    {
-        $kernel = self::bootKernel();
-
-        $container = $kernel->getContainer();
-        $this->entityManager = $container
-            ->get('doctrine')
-            ->getManager();
-        $this->itemRepository = $this->entityManager->getRepository(Item::class);
-        $this->measurementRepository = $this->entityManager->getRepository(Measurement::class);
-        $this->volumeUnitRepository = $this->entityManager->getRepository(VolumeUnit::class);
-        $this->weightUnitRepository = $this->entityManager->getRepository(MassUnit::class);
-        $this->decimalHelper = $container->get(DecimalHelper::class);
-    }
-
     public function testCreatesItemByName()
     {
         $numberOfMeasurements = count($this->measurementRepository->findAll());
-        $volumeUnit = $this->entityManager->getRepository(VolumeUnit::class)->find('L');
-        $weightUnit = $this->entityManager->getRepository(MassUnit::class)->find('g');
+        $volumeUnit = $this->volumeUnitRepository->find('L');
+        $massUnit = $this->massUnitRepository->find('g');
 
         $this->assertNotNull($volumeUnit);
-        $this->assertNotNull($weightUnit);
+        $this->assertNotNull($massUnit);
 
         $itemName = uniqid(__METHOD__, true);
         $this->assertNull($this->itemRepository->findOneBy(['name' => $itemName]));
@@ -76,7 +25,7 @@ class ReportTest extends KernelTestCase
             ->setItemName($itemName)
             ->setVolumeUnit($volumeUnit)
             ->setVolumeAmount(1)
-            ->setMassUnit($weightUnit)
+            ->setMassUnit($massUnit)
             ->setMassAmount(1000)
         ;
         $this->entityManager->persist($measurement);
@@ -94,10 +43,10 @@ class ReportTest extends KernelTestCase
     {
         $numberOfMeasurements = count($this->measurementRepository->findAll());
         $volumeUnit = $this->entityManager->getRepository(VolumeUnit::class)->find('L');
-        $weightUnit = $this->entityManager->getRepository(MassUnit::class)->find('g');
+        $massUnit = $this->entityManager->getRepository(MassUnit::class)->find('g');
 
         $this->assertNotNull($volumeUnit);
-        $this->assertNotNull($weightUnit);
+        $this->assertNotNull($massUnit);
 
         $itemName = uniqid(__METHOD__, true);
         $this->assertNull($this->itemRepository->findOneBy(['name' => $itemName]));
@@ -106,7 +55,7 @@ class ReportTest extends KernelTestCase
             ->setItemName($itemName)
             ->setVolumeUnit($volumeUnit)
             ->setVolumeAmount(1)
-            ->setMassUnit($weightUnit)
+            ->setMassUnit($massUnit)
             ->setMassAmount(1000)
         ;
         $this->entityManager->persist($measurement);
@@ -116,7 +65,7 @@ class ReportTest extends KernelTestCase
             ->setItemName($itemName)
             ->setVolumeUnit($volumeUnit)
             ->setVolumeAmount(1)
-            ->setMassUnit($weightUnit)
+            ->setMassUnit($massUnit)
             ->setMassAmount(999)
         ;
         $this->entityManager->persist($measurement);

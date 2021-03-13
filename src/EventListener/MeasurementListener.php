@@ -33,6 +33,7 @@ class MeasurementListener implements EventSubscriber
         return [
             Events::prePersist,
             Events::preUpdate,
+            Events::preRemove,
         ];
     }
 
@@ -46,9 +47,38 @@ class MeasurementListener implements EventSubscriber
         $this->compute($event);
     }
 
+    public function preRemove(LifecycleEventArgs $event): void
+    {
+        $this->compute($event, true);
+    }
+
     private $items;
 
-    public function compute(LifecycleEventArgs $event): void
+    public function compute(LifecycleEventArgs $event, bool $isRemove = false): void
+    {
+        $entity = $event->getObject();
+
+        if ($entity instanceof Measurement) {
+            $item = $this->getItem($entity);
+            if (null === $item) {
+                $item = (new Item())
+                    ->setName($entity->getItemName());
+                $this->items[strtolower($item->getName())] = $item;
+            }
+            $entity->setItemName($item->getName());
+
+            // This is a hack. We should listen on the measurement collection.
+            if ($isRemove) {
+                $item->getMeasurements()->removeElement($entity);
+            } else {
+                $item->addMeasurement($entity);
+            }
+            $this->itemCalculator->computeWeight($item);
+            $event->getObjectManager()->persist($item);
+        }
+    }
+
+    private function getItem(Measurement $measurement): ?Item
     {
         if (null === $this->items) {
             $this->items = [];
@@ -56,20 +86,7 @@ class MeasurementListener implements EventSubscriber
                 $this->items[strtolower($item->getName())] = $item;
             }
         }
-        $entity = $event->getObject();
 
-        if ($entity instanceof Measurement) {
-            $item = $this->items[strtolower($entity->getItemName())] ?? null;
-
-            if (null === $item) {
-                $item = (new Item())
-                    ->setName($entity->getItemName());
-                $this->items[strtolower($item->getName())] = $item;
-            }
-
-            $item->addMeasurement($entity);
-            $this->itemCalculator->computeWeight($item);
-            $event->getObjectManager()->persist($item);
-        }
+        return $measurement->getItem() ?? $this->items[strtolower($measurement->getItemName())] ?? null;
     }
 }

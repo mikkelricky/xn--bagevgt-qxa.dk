@@ -13,7 +13,7 @@ APP_ENV=dev composer install
 # Load unit fixtures
 APP_ENV=dev bin/console doctrine:fixtures:load --no-interaction --group=unit
 # Clean up
-composer install
+bin/deploy
 ```
 
 ## Administration
