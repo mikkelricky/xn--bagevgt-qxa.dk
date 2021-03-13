@@ -43,3 +43,14 @@ symfony local:server:start
 bin/console doctrine:fixtures:load --no-interaction
 bin/phpunit
 ```
+
+## Translations
+
+```sh
+# Set the DEFAULT_LOCALE environment variable so the XLF-files will have the correct source-language
+DEFAULT_LOCALE=en bin/console translation:update --force da
+# Mark default translations as “Needs work”.
+sed -i '' 's/\<target\>__/\<target state="needs-l10n"\>__/' translations/*.xlf
+# Dump JavaScript translations
+bin/console bazinga:js-translation:dump assets/ --format=json --merge-domains
+```

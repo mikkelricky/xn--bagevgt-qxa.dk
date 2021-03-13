@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="da" datatype="plaintext" original="file.ext">
+    <header>
+      <tool tool-id="symfony" tool-name="Symfony"/>
+    </header>
+    <body>
+      <trans-unit id="SeltfN9" resname="Amount">
+        <source>Amount</source>
+        <target state="translated">Værdi</target>
+      </trans-unit>
+      <trans-unit id="ZCY0ixA" resname="Item, e.g. milk or water">
+        <source>Item, e.g. milk or water</source>
+        <target state="translated">Ingrediens, fx mælk eller sukker</target>
+      </trans-unit>
+      <trans-unit id="rCLYj.4" resname="Measurement for %item created">
+        <source>Measurement for %item created</source>
+        <target state="translated">Måling af %item tilføjet</target>
+      </trans-unit>
+      <trans-unit id="XNQl9Rj" resname="Convert">
+        <source>Convert</source>
+        <target state="translated">Omregn</target>
+      </trans-unit>
+      <trans-unit id="6.lA8rP" resname="Measure">
+        <source>Measure</source>
+        <target state="translated">Mål</target>
+      </trans-unit>
+      <trans-unit id="KUl3zvq" resname="weighs">
+        <source>weighs</source>
+        <target state="translated">vejer</target>
+      </trans-unit>
+      <trans-unit id="g.e2Ead" resname="Save measurement">
+        <source>Save measurement</source>
+        <target state="translated">Get måling</target>
+      </trans-unit>
+      <trans-unit id="JczYQSa" resname="Convert an amount.">
+        <source>Convert an amount.</source>
+        <target state="translated">Omregn et mål.</target>
+      </trans-unit>
+      <trans-unit id="ts54jZe" resname="Report">
+        <source>Report</source>
+        <target state="needs-l10n">__Report</target>
+      </trans-unit>
+      <trans-unit id="72uC4iS" resname="Loading …">
+        <source>Loading …</source>
+        <target state="translated">Henter …</target>
+      </trans-unit>
+      <trans-unit id="Zf1eTbk" resname="Can't find your item?">
+        <source>Can't find your item?</source>
+        <target state="translated">Kan du ikke finde din ingrediens?</target>
+      </trans-unit>
+      <trans-unit id="W9Mwk7E" resname="No measurements yet.">
+        <source>No measurements yet.</source>
+        <target state="translated">Ingen målinger endnu.</target>
+      </trans-unit>
+      <trans-unit id="tJyOu5Q" resname="Create a new measurement.">
+        <source>Create a new measurement.</source>
+        <target state="translated">Lav en ny måling.</target>
+      </trans-unit>
+      <trans-unit id="j_FHaW_" resname="Translate">
+        <source>Translate</source>
+        <target state="translated">Oversæt</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

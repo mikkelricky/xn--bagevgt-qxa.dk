@@ -1,5 +1,9 @@
 twig:
     default_path: '%kernel.project_dir%/templates'
+    paths:
+        # Let the `translation:update` command find js assets.
+        # @see https://symfony.com/doc/current/reference/configuration/twig.html#paths
+        'assets': 'assets'
     form_themes: ['bootstrap_4_layout.html.twig']
 
     globals:

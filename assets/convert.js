@@ -2,6 +2,7 @@ import './convert.scss'
 
 import ReactDOM from 'react-dom'
 import React, { useEffect, useState } from 'react'
+import Translator from './translations'
 
 import { Form, Row, Col } from 'react-bootstrap'
 
@@ -53,7 +54,7 @@ const App = ({ items = [], selected_item: selectedItemName = null, weight_units:
       </Row>
       <Row>
         <Col>
-          weighs
+          {Translator.trans('weighs')}
         </Col>
       </Row>
       {item &&
