@@ -53,7 +53,7 @@ const App = ({ items = [], selected_item: selectedItemName = null, weight_units:
     <div className='convert'>
       <Row>
         <Col>
-          <Form.Control value={volumeAmount} onChange={(event) => setVolumeAmount(event.target.value)} />
+          <Form.Control type='number' value={volumeAmount} onChange={(event) => setVolumeAmount(event.target.value)} />
         </Col>
         <Col>
           <Select options={volumeUnitOptions} defaultValue={volumeUnitOptions[0]} onChange={(option) => setVolumeUnit(option.value)} />
