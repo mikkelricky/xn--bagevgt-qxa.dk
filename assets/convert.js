@@ -42,15 +42,16 @@ const App = ({ items = [], selected_item: selectedItemName = null, weight_units:
       <Form.Control as='select' className='mx-1' defaultValue={items.indexOf(selectedItem)} onChange={(event) => setItem(items[event.target.value])}>
         {items.map((item, index) => <option key={index} value={index}>{item.name}</option>)}
       </Form.Control>
-      {item && <>
-        {'is '}
-        <strong>{isNaN(weightAmount) ? '–' : weightAmount.toFixed(4)}</strong>
-        {' '}
-        <Form.Control as='select' className='ml-1' onChange={(event) => setWeightUnit(weightUnits[event.target.value])}>
-          {weightUnits.map((unit, index) => <option key={index} value={index}>{unit.name}</option>)}
-        </Form.Control>
-        .
-               </>}
+      {item &&
+        <>
+          {'is '}
+          <strong>{isNaN(weightAmount) ? '–' : weightAmount.toFixed(4)}</strong>
+          {' '}
+          <Form.Control as='select' className='ml-1' onChange={(event) => setWeightUnit(weightUnits[event.target.value])}>
+            {weightUnits.map((unit, index) => <option key={index} value={index}>{unit.name}</option>)}
+          </Form.Control>
+          .
+        </>}
     </div>
   )
 }
