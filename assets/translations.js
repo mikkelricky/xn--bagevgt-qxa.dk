@@ -1,4 +1,4 @@
-import Translator from 'bazinga-translator';
+import Translator from 'bazinga-translator'
 
 const config = require('./translations/config')
 for (const [key, value] of Object.entries(config)) {
