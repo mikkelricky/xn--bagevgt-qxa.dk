@@ -67,21 +67,20 @@ const App = ({ items = [], selected_item: selectedItemName = null, weight_units:
       </Row>
       {volumeAmount && volumeUnit && item &&
         <>
-        <Row>
-          <Col>
-            {Translator.trans('weighs')}
-          </Col>
-        </Row>
-        <Row>
-          <Col>
-            <span className='form-control'>{isNaN(weightAmount) ? '–' : weightAmount.toFixed(4)}</span>
-          </Col>
-          <Col>
-            <Select options={massUnitOptions} defaultValue={massUnitOptions[0]} onChange={(option) => setMassUnit(option.value)} />
-          </Col>
-        </Row>
-        </>
-        }
+          <Row>
+            <Col>
+              {Translator.trans('weighs')}
+            </Col>
+          </Row>
+          <Row>
+            <Col>
+              <span className='form-control'>{isNaN(weightAmount) ? '–' : weightAmount.toFixed(4)}</span>
+            </Col>
+            <Col>
+              <Select options={massUnitOptions} defaultValue={massUnitOptions[0]} onChange={(option) => setMassUnit(option.value)} />
+            </Col>
+          </Row>
+        </>}
     </div>
   )
 }
