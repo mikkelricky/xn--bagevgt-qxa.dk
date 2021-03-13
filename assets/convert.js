@@ -5,8 +5,9 @@ import React, { useEffect, useState } from 'react'
 import Translator from './translations'
 
 import { Form, Row, Col } from 'react-bootstrap'
+import Select from 'react-select'
 
-const App = ({ items = [], selected_item: selectedItemName = null, weight_units: weightUnits = [], volume_units: volumeUnits = [] }) => {
+const App = ({ items = [], selected_item: selectedItemName = null, weight_units: massUnits = [], volume_units: volumeUnits = [] }) => {
   const selectedItem = (() => {
     if (selectedItemName !== null) {
       const filtered = items.filter(item => item.name === selectedItemName)
@@ -22,7 +23,7 @@ const App = ({ items = [], selected_item: selectedItemName = null, weight_units:
   const [volumeUnit, setVolumeUnit] = useState(volumeUnits[0])
   const [item, setItem] = useState(selectedItem)
   const [weightAmount, setWeightAmount] = useState(0)
-  const [weightUnit, setWeightUnit] = useState(weightUnits[0])
+  const [weightUnit, setMassUnit] = useState(massUnits[0])
 
   useEffect(() => {
     if (volumeAmount && volumeUnit && item && weightUnit) {
@@ -33,6 +34,21 @@ const App = ({ items = [], selected_item: selectedItemName = null, weight_units:
     }
   }, [volumeAmount, volumeUnit, item, weightUnit])
 
+  const volumeUnitOptions = volumeUnits.map((item, index) => ({
+    value: item,
+    label: item.name
+  }))
+
+  const massUnitOptions = massUnits.map((item, index) => ({
+    value: item,
+    label: item.name
+  }))
+
+  const itemOptions = items.map((item, index) => ({
+    value: item,
+    label: item.name
+  }))
+
   return (
     <div className='convert'>
       <Row>
@@ -40,16 +56,12 @@ const App = ({ items = [], selected_item: selectedItemName = null, weight_units:
           <Form.Control value={volumeAmount} onChange={(event) => setVolumeAmount(event.target.value)} />
         </Col>
         <Col>
-          <Form.Control as='select' onChange={(event) => setVolumeUnit(volumeUnits[event.target.value])}>
-            {volumeUnits.map((unit, index) => <option key={index} value={index}>{unit.name}</option>)}
-          </Form.Control>
+          <Select options={volumeUnitOptions} defaultValue={volumeUnitOptions[0]} onChange={(option) => setVolumeUnit(option.value)} />
         </Col>
       </Row>
       <Row>
         <Col>
-          <Form.Control as='select' defaultValue={items.indexOf(selectedItem)} onChange={(event) => setItem(items[event.target.value])}>
-            {items.map((item, index) => <option key={index} value={index}>{item.name}</option>)}
-          </Form.Control>
+          <Select options={itemOptions} placeholder={Translator.trans('Select item …')} onChange={(option) => setItem(option.value)} />
         </Col>
       </Row>
       <Row>
@@ -63,9 +75,7 @@ const App = ({ items = [], selected_item: selectedItemName = null, weight_units:
             <span className='form-control'>{isNaN(weightAmount) ? '–' : weightAmount.toFixed(4)}</span>
           </Col>
           <Col>
-            <Form.Control as='select' onChange={(event) => setWeightUnit(weightUnits[event.target.value])}>
-              {weightUnits.map((unit, index) => <option key={index} value={index}>{unit.name}</option>)}
-            </Form.Control>
+            <Select options={massUnitOptions} defaultValue={massUnitOptions[0]} onChange={(option) => setMassUnit(option.value)} />
           </Col>
         </Row>}
     </div>
