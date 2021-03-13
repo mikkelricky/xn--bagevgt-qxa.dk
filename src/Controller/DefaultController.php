@@ -6,6 +6,7 @@ use App\Repository\ItemRepository;
 use App\Repository\VolumeUnitRepository;
 use App\Repository\WeightUnitRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Serializer\SerializerInterface;
@@ -23,10 +24,11 @@ class DefaultController extends AbstractController
     /**
      * @Route("/convert", name="convert")
      */
-    public function convert(ItemRepository $itemRepository, WeightUnitRepository $weightUnitRepository, VolumeUnitRepository $volumeUnitRepository, SerializerInterface $serializer): Response
+    public function convert(Request $request, ItemRepository $itemRepository, WeightUnitRepository $weightUnitRepository, VolumeUnitRepository $volumeUnitRepository, SerializerInterface $serializer): Response
     {
         $options = [
-            'items' => $itemRepository->findAll(),
+            'items' => $itemRepository->findBy([], ['name' => 'ASC']),
+            'selected_item' => $request->get('item'),
             'weight_units' => $weightUnitRepository->findAll(),
             'volume_units' => $volumeUnitRepository->findAll(),
         ];
@@ -42,7 +44,7 @@ class DefaultController extends AbstractController
      */
     public function report(ItemRepository $itemRepository): Response
     {
-        return $this->render('default/report.html.twig');
+        return $this->redirectToRoute('measurement_new');
     }
 
     /**

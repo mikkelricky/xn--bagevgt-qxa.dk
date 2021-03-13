@@ -4,6 +4,7 @@
 
 {% block content %}
     <div id="app" data-options="{{ options|json_encode }}">{{ 'Loading …'|trans }}</div>
+    {{ 'Can\'t find your item?'|trans }} <a href="{{ path('report') }}">{{ 'Create a new measurement.'|trans }}</a>
 {% endblock %}
 
 {% block stylesheets %}

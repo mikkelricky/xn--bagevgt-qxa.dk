@@ -5,10 +5,21 @@ import React, { useEffect, useState } from 'react'
 
 import Form from 'react-bootstrap/Form'
 
-const App = ({ items = [], weight_units: weightUnits = [], volume_units: volumeUnits = [] }) => {
+const App = ({ items = [], selected_item: selectedItemName = null, weight_units: weightUnits = [], volume_units: volumeUnits = [] }) => {
+  const selectedItem = (() => {
+    if (selectedItemName !== null) {
+      const filtered = items.filter(item => item.name === selectedItemName)
+      if (filtered.length > 0) {
+        return filtered[0]
+      }
+    }
+
+    return items?.[0] ?? null
+  })()
+
   const [volumeAmount, setVolumeAmount] = useState('1')
   const [volumeUnit, setVolumeUnit] = useState(volumeUnits[0])
-  const [item, setItem] = useState(items?.[0] ?? null)
+  const [item, setItem] = useState(selectedItem)
   const [weightAmount, setWeightAmount] = useState(0)
   const [weightUnit, setWeightUnit] = useState(weightUnits[0])
 
@@ -26,7 +37,7 @@ const App = ({ items = [], weight_units: weightUnits = [], volume_units: volumeU
       <Form.Control as='select' onChange={(event) => setVolumeUnit(volumeUnits[event.target.value])}>
         {volumeUnits.map((unit, index) => <option key={index} value={index}>{unit.name}</option>)}
       </Form.Control>
-      <Form.Control as='select' className='mx-1' onChange={(event) => setItem(items[event.target.value])}>
+      <Form.Control as='select' className='mx-1' defaultValue={items.indexOf(selectedItem)} onChange={(event) => setItem(items[event.target.value])}>
         {items.map((item, index) => <option key={index} value={index}>{item.name}</option>)}
       </Form.Control>
       {'is '}

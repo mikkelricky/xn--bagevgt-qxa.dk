@@ -2,13 +2,15 @@
 
 namespace App\Form;
 
+use App\Entity\Item;
 use App\Entity\Measurement;
 use App\Entity\VolumeUnit;
 use App\Entity\WeightUnit;
+use App\Repository\ItemRepository;
 use App\Repository\VolumeUnitRepository;
-use App\Repository\WeightUnitRepository;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -17,33 +19,29 @@ class MeasurementType extends AbstractType
     /**
      * @var VolumeUnitRepository
      */
-    private $volumeUnitRepository;
+    private $itemRepository;
 
-    /**
-     * @var WeightUnitRepository
-     */
-    private $weightUnitRepository;
-
-    public function __construct(VolumeUnitRepository $volumeUnitRepository, WeightUnitRepository $weightUnitRepository)
+    public function __construct(ItemRepository $itemRepository)
     {
-        $this->volumeUnitRepository = $volumeUnitRepository;
-        $this->weightUnitRepository = $weightUnitRepository;
+        $this->itemRepository = $itemRepository;
     }
 
     public function buildForm(FormBuilderInterface $builder, array $options)
     {
-        $volumeUnitChoices = [];
-        foreach ($this->volumeUnitRepository->findAll() as $volumeUnit) {
-            $volumeUnitChoices[$volumeUnit->getName()] = $volumeUnit->getName();
-        }
-
-        $weightUnitChoices = [];
-        foreach ($this->weightUnitRepository->findAll() as $weightUnit) {
-            $weightUnitChoices[$weightUnit->getName()] = $weightUnit->getName();
-        }
+        $itemNames = array_map(static function (Item $item) {
+            return (string) $item;
+        }, $this->itemRepository->findBy([], ['name' => 'ASC']));
 
         $builder
-            ->add('itemName')
+            ->add('itemName', TextType::class, [
+                'attr' => [
+                    'data-item-names' => json_encode($itemNames),
+                ],
+//                'choices' => $itemChoices,
+//                'allow_add' => true,
+//                'empty_data' => null,
+//                'placeholder' => 'xxx',
+            ])
             ->add('volumeAmount')
             ->add('volumeUnit', EntityType::class, [
                 'class' => VolumeUnit::class,

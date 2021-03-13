@@ -22,6 +22,7 @@ Encore
  */
   .addEntry('app', './assets/app.js')
   .addEntry('convert', './assets/convert.js')
+  .addEntry('report', './assets/report.js')
 
 // enables the Symfony UX Stimulus bridge (used in assets/bootstrap.js)
 // .enableStimulusBridge('./assets/controllers.json')

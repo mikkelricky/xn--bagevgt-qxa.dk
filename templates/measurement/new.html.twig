@@ -3,7 +3,7 @@
 {% block title %}{{ 'New measurement'|trans }}{% endblock %}
 
 {% block content %}
-    <h1>{{ block('title') }}</h1>
+    {#<h1>{{ block('title') }}</h1>#}
 
     {{ form_start(form, {attr: {class: 'form-inline'}}) }}
     {{ 'The weight of'|trans }}
@@ -13,6 +13,14 @@
     {{ 'is'|trans }}
     {{ form_widget(form.weightAmount) }}
     {{ form_widget(form.weightUnit) }}
-    <button class="btn btn-primary">{{ button_label|default('Save') }}</button>
+        <button class="btn btn-primary">{{ button_label|default('Save') }}</button>
     {{ form_end(form) }}
+{% endblock %}
+
+{% block stylesheets %}
+    {{ encore_entry_link_tags('report') }}
+{% endblock %}
+
+{% block javascripts %}
+    {{ encore_entry_script_tags('report') }}
 {% endblock %}
