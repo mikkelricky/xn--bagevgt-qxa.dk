@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Repository\MeasurementRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * @ORM\Entity(repositoryClass=MeasurementRepository::class)
@@ -34,23 +35,27 @@ class Measurement
 
     /**
      * @ORM\Column(type="decimal", precision=10, scale=6)
+     * @Assert\Positive()
      */
     private $volumeAmount;
 
     /**
      * @ORM\ManyToOne(targetEntity=VolumeUnit::class)
      * @ORM\JoinColumn(nullable=false)
+     * @Assert\NotNull()
      */
     private $volumeUnit;
 
     /**
      * @ORM\Column(type="decimal", precision=10, scale=6)
+     * @Assert\Positive()
      */
     private $weightAmount;
 
     /**
      * @ORM\ManyToOne(targetEntity=WeightUnit::class)
      * @ORM\JoinColumn(nullable=false)
+     * @Assert\NotNull()
      */
     private $weightUnit;
 

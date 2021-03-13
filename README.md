@@ -5,6 +5,17 @@
 Define `APP_ENV` and `DATABASE_URL` in `.env.local` and run `bin/deploy` (which
 see for installation details).
 
+### Load units
+
+```sh
+# Install development packages
+APP_ENV=dev composer install
+# Load unit fixtures
+APP_ENV=dev bin/console doctrine:fixtures:load --no-interaction --group=unit
+# Clean up
+composer install
+```
+
 ## Administration
 
 Run
@@ -24,4 +35,11 @@ ADMIN_PASSWORD='$argon2id…'
 ```sh
 docker-compose up --detach
 symfony local:server:start
+```
+
+## Running tests
+
+```sh
+bin/console doctrine:fixtures:load --no-interaction
+bin/phpunit
 ```

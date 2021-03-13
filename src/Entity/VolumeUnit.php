@@ -22,19 +22,19 @@ class VolumeUnit
      * @ORM\Column(type="string")
      * @Groups({"item"})
      */
-    private $id;
+    private ?string $id;
 
     /**
      * @ORM\Column(type="string", length=255)
      * @Groups({"item"})
      */
-    private $name;
+    private ?string $name;
 
     /**
      * @ORM\Column(type="decimal", precision=10, scale=6)
      * @Groups({"item"})
      */
-    private $factor;
+    private ?string $factor = '1.000000';
 
     public function getId(): ?string
     {
