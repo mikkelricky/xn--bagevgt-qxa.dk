@@ -31,7 +31,7 @@
       </trans-unit>
       <trans-unit id="g.e2Ead" resname="Save measurement">
         <source>Save measurement</source>
-        <target state="translated">Get måling</target>
+        <target state="translated">Gem måling</target>
       </trans-unit>
       <trans-unit id="JczYQSa" resname="Convert an amount.">
         <source>Convert an amount.</source>
