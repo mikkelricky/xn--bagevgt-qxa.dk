@@ -37,6 +37,7 @@ class MeasurementType extends AbstractType
 
         $builder
             ->add('volumeAmount', NumberType::class, [
+                'html5' => true,
                 'attr' => [
                     'placeholder' => $this->translator->trans('Amount'),
                 ],
@@ -55,6 +56,7 @@ class MeasurementType extends AbstractType
                 ],
             ])
             ->add('massAmount', NumberType::class, [
+                'html5' => true,
                 'attr' => [
                     'placeholder' => $this->translator->trans('Amount'),
                 ],
